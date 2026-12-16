@@ -56,5 +56,25 @@ Finally, when the number of trees was fixed at 500 and the maximum number of fea
 
 Among these selected comparisons, adjusting the number of candidate predictors produced the largest reduction in cross-validation MSE, followed by increasing the number of trees and removing the depth restriction.
 
+### Final Model Selection
+
+The five configurations with the lowest cross-validation MSE are presented below.
+
+| Number of Trees | Maximum Features | Maximum Depth | CV MSE (MPa²) |
+|---:|---:|---:|---:|
+| 500 | 6 | None | 27.9898 |
+| 500 | 6 | 20 | 28.0027 |
+| 300 | 6 | None | 28.2396 |
+| 300 | 6 | 20 | 28.2869 |
+| 500 | 8 | 20 | 28.5150 |
+
+The final model was selected based on the lowest cross-validation MSE among the 27 configurations tested.
+
+The selected model consisted of 500 decision trees, considered six candidate predictors at each split, and did not impose a maximum tree depth.
+
+Compared with the initial model, hyperparameter tuning reduced the cross-validation MSE from 29.2985 to 27.9898, representing an improvement of approximately 4.47%.
+
+The selected model was then retrained using the complete training set and evaluated on the separate testing set.
+
 
 
