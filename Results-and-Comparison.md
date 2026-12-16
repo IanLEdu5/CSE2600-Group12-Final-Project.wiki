@@ -22,19 +22,89 @@ However, both plots exhibit increasing residual dispersion as predicted compress
 
 Additionally, both plots exhibit some clustering of positive and negative residuals at similar predicted strength ranges. These patterns suggest that certain relationships between predictors and compressive strength may remain inadequately represented by the linear regression model. Such limitations provide further motivation for evaluating a more flexible modeling technique, such as random forest regression.
 
-## Random Forest Regression Results
+## Random Forest Results
 
 ### Hyperparameter Analysis
 
-To examine the effects of individual hyperparameters, we compared selected model configurations while holding the other parameters constant.
+To investigate the effects of individual hyperparameters, we calculated the average cross-validation MSE for each parameter value across all combinations of the other two parameters.
 
-When the maximum number of features was fixed at six and the maximum depth was fixed at 20, increasing the number of trees from 300 to 500 reduced the cross-validation MSE from 28.2869 to 28.0027. This suggests that averaging predictions from additional trees improved model performance, although the improvement was relatively small.
+Increasing the number of trees from 100 to 500 reduced the average CV MSE from approximately 29.49 to 29.03. Although additional trees improved prediction performance, the improvement became smaller as the number of trees increased.
 
-When the number of trees was fixed at 500 and the maximum depth was fixed at 20, reducing the number of candidate features from eight to six decreased the cross-validation MSE from 28.5150 to 28.0027. Considering fewer predictors at each split may increase diversity among the trees and reduce their correlation.
+The number of candidate predictors had the largest effect on average CV MSE within the tested parameter ranges. Increasing max_features from 3 to 6 reduced the average CV MSE from approximately 30.18 to 28.60, while increasing it further to 8 raised the error to approximately 28.94. Considering too few predictors may limit the quality of individual splits, while considering all predictors may reduce diversity among the trees.
 
-Finally, when the number of trees was fixed at 500 and the maximum number of features was fixed at six, removing the maximum depth restriction reduced the cross-validation MSE from 28.0027 to 27.9898. However, this improvement was minimal.
+Increasing the maximum depth from 10 to 20 reduced the average CV MSE from approximately 29.95 to 28.88. However, removing the depth restriction produced almost no further improvement.
 
-Among these selected comparisons, adjusting the number of candidate predictors produced the largest reduction in cross-validation MSE, followed by increasing the number of trees and removing the depth restriction.
+Overall, adjusting the number of candidate predictors produced the largest improvement in average CV MSE, followed by increasing the maximum tree depth and the number of trees.
+
+<img width="2600" height="800" alt="rf_hyperparameter_analysis" src="https://github.com/user-attachments/assets/338d73a7-2eef-414b-8b7c-f5bc8ccc62a2" />
+
+### Final Model Selection
+
+The five configurations with the lowest cross-validation MSE are presented below.
+
+| Number of Trees | Maximum Features | Maximum Depth | CV MSE (MPa²) |
+|---:|---:|---:|---:|
+| 500 | 6 | None | 27.9898 |
+| 500 | 6 | 20 | 28.0027 |
+| 300 | 6 | None | 28.2396 |
+| 300 | 6 | 20 | 28.2869 |
+| 500 | 8 | 20 | 28.5150 |
+
+The final model was selected based on the lowest cross-validation MSE among the 27 configurations tested.
+
+The selected model consisted of 500 decision trees, considered six candidate predictors at each split, and did not impose a maximum tree depth.
+
+Compared with the initial model, hyperparameter tuning reduced the cross-validation MSE from 29.2985 to 27.9898, representing an improvement of approximately 4.47%.
+
+Although the model without a depth restriction achieved the lowest CV MSE, its performance was very close to that of the model with a maximum depth of 20. This suggests that limiting tree depth to 20 could also be a reasonable choice.
+
+The selected model was then retrained using the complete training set and evaluated on the separate testing set.
+
+
+### Final Model Performance
+
+The final random forest regression model achieved the following results:
+
+| Evaluation Metric | Value |
+|---|---:|
+| Cross-Validation MSE | 27.99 MPa² |
+| Testing MSE | 26.58 MPa² |
+| Testing RMSE | 5.16 MPa |
+| Testing MAE | 3.48 MPa |
+| Testing R² | 0.9109 |
+
+The testing R² of 0.9109 indicates that approximately 91.09% of the variation in concrete compressive strength within the testing dataset was accounted for by the model.
+
+The testing MAE of 3.48 MPa indicates that the predicted compressive strength differed from the actual strength by an average absolute error of 3.48 MPa.
+
+The relatively close cross-validation and testing MSE values suggest that the model achieved reasonably consistent predictive performance on validation and testing data.
+
+
+### Actual vs. Predicted Strength
+
+The scatter plot below compares the predicted compressive strength with the actual compressive strength of the 201 testing observations. The red dashed diagonal line represents perfect predictions, where the actual and predicted values are equal.
+
+Most observations are located close to the diagonal line, indicating that the random forest model can accurately predict compressive strength for many concrete mixtures.
+
+However, several observations with higher actual compressive strength fall noticeably below the diagonal line, indicating underestimation. For example, one observation with an actual strength of approximately 82 MPa was predicted to have a strength of approximately 49 MPa.
+
+Although the overall prediction performance was strong, these observations demonstrate that the model may still have difficulty predicting some high-strength concrete mixtures.
+
+<img width="1180" height="977" alt="rf_actual_vs_predicted" src="https://github.com/user-attachments/assets/e27b098c-005c-4aaa-9313-9332a5180c71" />
+
+### Feature Importance
+
+Feature importance was examined to identify which predictors contributed most to the reduction of prediction error within the random forest trees.
+
+Curing age was the most important predictor, with an importance score of approximately 0.35, followed by cement at approximately 0.30. Together, these two predictors accounted for approximately 65% of the total feature importance.
+
+Water was the third most important predictor, followed by superplasticizer. Notably, superplasticizer was retained by the random forest model and ranked fourth in feature importance, whereas it was removed from the final multiple linear regression model.
+
+This difference suggests that superplasticizer may contain useful predictive information that is not fully represented by the linear regression specification, potentially through nonlinear relationships or interactions with other predictors.
+
+However, feature importance represents a predictor's contribution within the fitted model and should not be interpreted as a direct causal effect on concrete compressive strength.
+
+<img width="1579" height="977" alt="rf_feature_importance" src="https://github.com/user-attachments/assets/e1d650fa-a465-4c0d-9738-9e16bc65daa5" />
 
 ### Final Model Selection
 
