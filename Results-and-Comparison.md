@@ -106,25 +106,6 @@ However, feature importance represents a predictor's contribution within the fit
 
 <img width="1579" height="977" alt="rf_feature_importance" src="https://github.com/user-attachments/assets/e1d650fa-a465-4c0d-9738-9e16bc65daa5" />
 
-### Final Model Selection
-
-The five configurations with the lowest cross-validation MSE are presented below.
-
-| Number of Trees | Maximum Features | Maximum Depth | CV MSE (MPa²) |
-|---:|---:|---:|---:|
-| 500 | 6 | None | 27.9898 |
-| 500 | 6 | 20 | 28.0027 |
-| 300 | 6 | None | 28.2396 |
-| 300 | 6 | 20 | 28.2869 |
-| 500 | 8 | 20 | 28.5150 |
-
-The final model was selected based on the lowest cross-validation MSE among the 27 configurations tested.
-
-The selected model consisted of 500 decision trees, considered six candidate predictors at each split, and did not impose a maximum tree depth.
-
-Compared with the initial model, hyperparameter tuning reduced the cross-validation MSE from 29.2985 to 27.9898, representing an improvement of approximately 4.47%.
-
-The selected model was then retrained using the complete training set and evaluated on the separate testing set.
 
 
 ## Model Comparison
