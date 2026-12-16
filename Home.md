@@ -17,3 +17,7 @@ Multiple linear regression provides an interpretable baseline for examining the 
 2. [Modeling Methods](Modeling-Methods)
 3. [Results and Comparison](Results-and-Comparison)
 4. [Discussion and Future Work](Discussion-and-Future-Work)
+
+## Source Code
+
+- [Random Forest Regression Notebook](https://github.com/IanLEdu5/CSE2600-Group12-Final-Project/blob/main/concrete_rf.ipynb)
