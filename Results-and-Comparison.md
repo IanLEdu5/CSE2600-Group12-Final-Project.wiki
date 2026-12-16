@@ -9,6 +9,7 @@ Testing MSE | 58.55 MPa²
 Testing RMSE | 7.65 MPa
 Testing R² | 0.804
 
+
 The testing R² of 0.804 indicates that approximately 80.4% of the variation in concrete compressive strength within the testing dataset was accounted for by the model.
 
 The relatively small difference between training and testing MSE does not suggest severe overfitting. However, the remaining prediction error indicates that the model may not fully capture the relationships between concrete mixture composition, curing age, and compressive strength.
@@ -66,6 +67,9 @@ Evaluation metric | Multiple linear regression | Random forest
 Testing R² | 0.8040 | 0.9109
 Testing MSE | 58.55 | 26.58
 Testing RMSE | 7.65 MPa | 5.16 MPa
+
+<img width="818" height="315" alt="tesytttt" src="https://github.com/user-attachments/assets/c4a23603-72cf-45fc-a1ea-bf2e8a1db0e4" />
+
 
 Random forest regression outperformed multiple linear regression across all three evaluation metrics. In particular, random forest reduced testing MSE by approximately 54.6% and increased testing R² from 0.8040 to 0.9109.
 
