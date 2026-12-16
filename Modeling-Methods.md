@@ -64,4 +64,18 @@ Five-fold cross-validation was performed on the training set. During each iterat
 
 The initial model achieved a cross-validation MSE of 29.30 MPa². This result was used as a baseline for further hyperparameter tuning.
 
+### Hyperparameter Tuning
+
+To improve predictive performance, we conducted a grid search over three hyperparameters: the number of trees, the number of candidate predictors considered at each split, and the maximum depth of each tree.
+
+| Hyperparameter | Values Tested |
+|---|---|
+| n_estimators | 100, 300, 500 |
+| max_features | 3, 6, 8 |
+| max_depth | 10, 20, None |
+
+A total of 27 parameter combinations were evaluated using five-fold cross-validation on the training set. The combinations were ranked according to their average cross-validation MSE, with lower values indicating better predictive performance.
+
+The testing set was not used during hyperparameter selection and was reserved for evaluating the final model.
+
 
