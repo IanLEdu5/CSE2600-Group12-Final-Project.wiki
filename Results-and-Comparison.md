@@ -1,1 +1,46 @@
-Results and Comparison
+**Multiple Linear Regression Results**
+
+The final multiple linear regression model achieved the following results:
+
+Evaluation metric | Value
+-- | --
+Training MSE | 47.88 MPa²
+Testing MSE | 58.55 MPa²
+Testing RMSE | 7.65 MPa
+Testing R² | 0.804
+
+The testing R² of 0.804 indicates that approximately 80.4% of the variation in concrete compressive strength within the testing dataset was accounted for by the model.
+
+The relatively small difference between training and testing MSE does not suggest severe overfitting. However, the remaining prediction error indicates that the model may not fully capture the relationships between concrete mixture composition, curing age, and compressive strength.
+
+**Random Forest Results**
+
+**Model Comparison**
+
+The final performance of both models was compared using testing R^2, mean squared error, and root mean squared error:
+
+
+Evaluation metric | Multiple linear regression | Random forest
+-- | -- | --
+Testing R² | 0.8040 | 0.9109
+Testing MSE | 58.55 | 26.58
+Testing RMSE | 7.65 MPa | 5.16 MPa
+
+Random forest regression outperformed multiple linear regression across all three evaluation metrics. In particular, random forest reduced testing MSE by approximately 54.6% and increased testing R² from 0.8040 to 0.9109.
+
+One possible explanation for this improvement is the random forest's ability to represent more complex interactions between predictors. For example, multiple linear regression assigns a constant coefficient to water regardless of the amount of cement present. In reality, the relationship between water and compressive strength may depend on cement content. Random forest can accommodate this relationship by learning different prediction patterns for different combinations of these ingredients. It may also be better at capturing nonlinear relationships between variables. For example, some of the features, like blast furnace slag, fly ash, and superplasticizer have a lot zero values, as these ingredients can sometimes be optional. The linear regression model may not be able to as accurately capture these relationships and the difference between having none of an ingredient and having varying amounts of it. 
+The superplasticizer feature also has a concentration of observations at zero and between approximately 5 and 15 kg/m³, with relatively few observations at higher concentrations.This distribution suggests that a single linear coefficient may not adequately describe its predictive relationship across all mixture compositions. This is further evidenced by the fact that the random forest model rated superplasticizer as the fourth most important variable for prediction, while linear regression deemed it statistically insignificant towards the prediction. This key difference is a good example of a feature whose relationship with the response variable was better captured by a nonlinear model. 
+
+<img width="1405" height="766" alt="features_final" src="https://github.com/user-attachments/assets/96d10dc9-49f1-4cb1-8db4-f37d0999d2fd" />
+
+
+The improved predictive performance of the random forest model suggests that its ability to capture nonlinear relationships and interactions between predictors contributed to its overall predictive accuracy. Therefore, when comparing the two models, random forest is preferable if the primary goal is accurately predicting concrete compressive strength. However, both models have their usefulness.
+
+Although the multiple linear regression model was not as effective at predicting strength, it makes it easier to interpret the relationship between each predictor and strength while holding the other predictors constant. In a problem such as this, it may be beneficial to utilize both models depending on the ultimate goals.
+
+For example, suppose a construction company is attempting to develop a concrete mixture that provides sufficient compressive strength while minimizing material costs. If certain ingredients are considerably more expensive than others, the company could utilize linear regression to estimate how reducing the quantity of an expensive ingredient might affect predicted strength. However, if the primary objective were to identify the strongest mixture among several feasible alternatives, the company could compare their predicted strengths using the more accurate random forest model.
+
+By utilizing both models, the company could benefit from the interpretability of multiple linear regression and the predictive accuracy of random forest when identifying promising mixtures for further experimental testing.
+
+
+
