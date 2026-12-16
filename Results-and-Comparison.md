@@ -36,7 +36,7 @@ Increasing the maximum depth from 10 to 20 reduced the average CV MSE from appro
 
 Overall, adjusting the number of candidate predictors produced the largest improvement in average CV MSE, followed by increasing the maximum tree depth and the number of trees.
 
-<img width="1000" height="800" alt="rf_hyperparameter_analysis" src="https://github.com/user-attachments/assets/338d73a7-2eef-414b-8b7c-f5bc8ccc62a2" />
+<img width="1000" alt="rf_hyperparameter_analysis" src="https://github.com/user-attachments/assets/338d73a7-2eef-414b-8b7c-f5bc8ccc62a2" />
 
 ### Final Model Selection
 
