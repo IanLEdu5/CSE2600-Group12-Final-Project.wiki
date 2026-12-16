@@ -1,6 +1,6 @@
-**Multiple Linear Regression Results**
+## Multiple Linear Regression Results
 
-The final multiple linear regression model achieved the following results:
+### The final multiple linear regression model achieved the following results:
 
 Evaluation metric | Value
 -- | --
@@ -17,7 +17,7 @@ The relatively small difference between training and testing MSE does not sugges
 
 **Model Comparison**
 
-The final performance of both models was compared using testing R^2, mean squared error, and root mean squared error:
+### The final performance of both models was compared using testing R^2, mean squared error, and root mean squared error:
 
 
 Evaluation metric | Multiple linear regression | Random forest
