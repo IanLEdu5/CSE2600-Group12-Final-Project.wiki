@@ -42,5 +42,19 @@ For example, suppose a construction company is attempting to develop a concrete 
 
 By utilizing both models, the company could benefit from the interpretability of multiple linear regression and the predictive accuracy of random forest when identifying promising mixtures for further experimental testing.
 
+## Random Forest Regression
+
+### Hyperparameter Analysis
+
+To examine the effects of individual hyperparameters, we compared selected model configurations while holding the other parameters constant.
+
+When the maximum number of features was fixed at six and the maximum depth was fixed at 20, increasing the number of trees from 300 to 500 reduced the cross-validation MSE from 28.2869 to 28.0027. This suggests that averaging predictions from additional trees improved model performance, although the improvement was relatively small.
+
+When the number of trees was fixed at 500 and the maximum depth was fixed at 20, reducing the number of candidate features from eight to six decreased the cross-validation MSE from 28.5150 to 28.0027. Considering fewer predictors at each split may increase diversity among the trees and reduce their correlation.
+
+Finally, when the number of trees was fixed at 500 and the maximum number of features was fixed at six, removing the maximum depth restriction reduced the cross-validation MSE from 28.0027 to 27.9898. However, this improvement was minimal.
+
+Among these selected comparisons, adjusting the number of candidate predictors produced the largest reduction in cross-validation MSE, followed by increasing the number of trees and removing the depth restriction.
+
 
 
