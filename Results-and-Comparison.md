@@ -125,9 +125,6 @@ The selected model consisted of 500 decision trees, considered six candidate pre
 Compared with the initial model, hyperparameter tuning reduced the cross-validation MSE from 29.2985 to 27.9898, representing an improvement of approximately 4.47%.
 
 The selected model was then retrained using the complete training set and evaluated on the separate testing set.
-<img width="2600" height="800" alt="rf_hyperparameter_analysis" src="https://github.com/user-attachments/assets/f56f436e-6651-4bc1-86a6-b184e9f7ad7f" />
-
-
 
 
 ## Model Comparison
