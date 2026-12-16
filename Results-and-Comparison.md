@@ -57,13 +57,16 @@ Compared with the initial model, hyperparameter tuning reduced the cross-validat
 The selected model was then retrained using the complete training set and evaluated on the separate testing set.
 
 
-**Model Comparison**
+
+##Model Comparison
 
 ### The final performance of both models was compared using testing R^2, mean squared error, and root mean squared error:
 
 
 Evaluation metric | Multiple linear regression | Random forest
 -- | -- | --
+<img width="2600" height="800" alt="rf_hyperparameter_analysis" src="https://github.com/user-attachments/assets/995ba7a7-9b04-45d7-b329-cb6abdedd464" />
+
 Testing R² | 0.8040 | 0.9109
 Testing MSE | 58.55 | 26.58
 Testing RMSE | 7.65 MPa | 5.16 MPa
