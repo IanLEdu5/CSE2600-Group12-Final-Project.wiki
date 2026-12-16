@@ -13,6 +13,15 @@ The testing R² of 0.804 indicates that approximately 80.4% of the variation in 
 
 The relatively small difference between training and testing MSE does not suggest severe overfitting. However, the remaining prediction error indicates that the model may not fully capture the relationships between concrete mixture composition, curing age, and compressive strength.
 
+<img width="1198" height="501" alt="residualscompa" src="https://github.com/user-attachments/assets/3b5d4b9c-b6c7-494f-8881-bab9f1edf005" />
+
+To further evaluate the performance of the multiple linear regression model, residual plots were generated for both the training and testing datasets. The two plots exhibit relatively similar residual distributions, supporting the conclusion that the model does not demonstrate severe overfitting.
+
+However, both plots exhibit increasing residual dispersion as predicted compressive strength increases. Residuals are relatively concentrated at predicted strengths below approximately 15 MPa but become considerably more dispersed between 30 and 60 MPa. This suggests the presence of heteroscedasticity, indicating that the variability of prediction errors is not constant across strength ranges.
+
+Additionally, both plots exhibit some clustering of positive and negative residuals at similar predicted strength ranges. These patterns suggest that certain relationships between predictors and compressive strength may remain inadequately represented by the linear regression model. Such limitations provide further motivation for evaluating a more flexible modeling technique, such as random forest regression.
+
+
 **Random Forest Results**
 
 **Model Comparison**
